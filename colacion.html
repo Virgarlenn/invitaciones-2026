@@ -1,0 +1,96 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acto de Colación</title><link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Outfit:wght@300;500;700&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#04141c;color:#fff;font-family:Outfit,sans-serif;min-height:100vh;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#fx{z-index:3}#bg{z-index:0}
+#intro{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;background:radial-gradient(circle,#0b3b4d,#020b10 75%);cursor:pointer;border:0;color:#fff;width:100%;font:inherit;transition:opacity .8s,visibility .8s}
+#intro img{width:150px;border-radius:50%;box-shadow:0 0 60px #35c4dd99;animation:lat 1.8s ease-in-out infinite}
+#intro b{font:800 22px Unbounded,sans-serif;text-align:center;line-height:1.5}
+#intro span{border:1px solid #8fd8e6;border-radius:40px;padding:13px 28px;letter-spacing:1px}
+.go #intro{opacity:0;visibility:hidden}
+@keyframes lat{50%{transform:scale(1.07)}}
+main{position:relative;z-index:2;max-width:480px;margin:auto;padding:34px 20px 50px;text-align:center}
+main>*{opacity:0;transform:translateY(26px);transition:.9s}
+.go main>*{opacity:1;transform:none}
+.go main>:nth-child(2){transition-delay:.5s}.go main>:nth-child(3){transition-delay:.9s}.go main>:nth-child(4){transition-delay:1.3s}.go main>:nth-child(5){transition-delay:1.7s}.go main>:nth-child(6){transition-delay:2s}.go main>:nth-child(7){transition-delay:2.3s}
+.logo{width:112px;border-radius:50%;box-shadow:0 0 45px #35c4dd88}
+.sup{margin-top:20px;letter-spacing:3px;font-size:12px;color:#8fd8e6;text-transform:uppercase}
+h1{font:800 clamp(34px,11vw,52px)/1.08 Unbounded,sans-serif;margin:12px 0;background:linear-gradient(100deg,#fff 20%,#ffd76a,#fff,#6fe3f5);background-size:250%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:br 6s linear infinite}
+h1 small{display:block;font-size:.45em}
+@keyframes br{to{background-position:250% 0}}
+.txt{font-weight:300;font-size:17px;line-height:1.55}
+.mods{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:26px 0}
+.m{border:1px solid var(--c);border-radius:18px;padding:16px 6px;background:#04141cbb;box-shadow:inset 0 0 24px color-mix(in srgb,var(--c) 28%,transparent)}
+.m svg{width:42px;height:42px;fill:none;stroke:var(--c);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:160;animation:tz 4s ease-in-out infinite}
+@keyframes tz{0%{stroke-dashoffset:160}45%,100%{stroke-dashoffset:0}}
+.m p{font-size:14px;font-weight:500;margin-top:8px}
+.dat{background:#ffffff12;border:1px solid #ffffff2b;border-radius:22px;padding:20px;backdrop-filter:blur(6px)}
+.dat strong{display:block;font:800 21px Unbounded,sans-serif;margin-bottom:8px}
+.dat p{font-size:18px;line-height:1.6}
+#cd{margin:20px 0;color:#ffd76a;font-weight:500}
+#rsvp{font:700 17px Outfit,sans-serif;border:0;border-radius:40px;padding:16px 34px;background:linear-gradient(90deg,#ffd76a,#ff9d4d);color:#1d1000;cursor:pointer;box-shadow:0 8px 30px #ff9d4d66}
+.nota{font-size:13px;color:#b9d6dd;margin-top:12px;line-height:1.6}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.cuatro{display:block;margin:auto;overflow:visible;width:170px;filter:drop-shadow(0 0 18px #8fd8e655)}
+.mini{width:110px;height:135px;flex:none;margin:0;animation:lat 1.8s ease-in-out infinite}
+.nom{position:relative;height:26px;margin-top:12px}
+.nom span{position:absolute;inset:0;opacity:0;font:500 17px Unbounded,sans-serif}
+.go .nom span{animation:nom .95s var(--t) both}
+@keyframes nom{0%{opacity:0;transform:translateY(10px)}20%,75%{opacity:1;transform:none}100%{opacity:0}}
+.go .arma polygon{animation:pz 1.6s cubic-bezier(.3,1.25,.4,1) both}
+.go .arma .p0{--d:translate(-190px,-60px) rotate(-70deg);animation-delay:.2s}
+.go .arma .p1{--d:translate(190px,-70px) rotate(80deg);animation-delay:1.15s}
+.go .arma .p2{--d:translate(-200px,150px) rotate(55deg);animation-delay:2.1s}
+.go .arma .p3{--d:translate(190px,160px) rotate(-65deg);animation-delay:3.05s}
+.arma polygon{transform-box:fill-box;transform-origin:center}
+@keyframes pz{0%{opacity:0;transform:var(--d)}25%{opacity:1}100%{opacity:1;transform:none}}
+.go main>.arma{transition:none}
+.go main>:nth-child(2){transition-delay:4.4s}.go main>:nth-child(3){transition-delay:4.8s}.go main>:nth-child(4){transition-delay:5.1s}.go main>:nth-child(5){transition-delay:5.4s}
+main{padding-top:46px}
+</style></head><body>
+<canvas id="bg"></canvas><canvas id="fx"></canvas>
+<button id="intro"><b>Una noche<br>para celebrar</b><span>Tocá para abrir</span></button>
+<main>
+<div class="arma"><svg class="cuatro " viewBox="10 0 195 240" role="img" aria-label="4"><polygon class="p0" points="125,10 125,72 66,140 20,140" fill="#35e0f5" stroke="#35e0f5" stroke-width="3" stroke-linejoin="round"/><polygon class="p1" points="129,10 170,10 170,136 129,136" fill="#ff8a3d" stroke="#ff8a3d" stroke-width="3" stroke-linejoin="round"/><polygon class="p2" points="20,144 125,144 125,184 20,184" fill="#ffd93d" stroke="#ffd93d" stroke-width="3" stroke-linejoin="round"/><polygon class="p3" points="129,140 195,140 195,184 170,184 170,230 129,230" fill="#b58cff" stroke="#b58cff" stroke-width="3" stroke-linejoin="round"/></svg><div class="nom" aria-hidden="true"><span style="color:#35e0f5;--t:0.2s">Electrónica</span><span style="color:#ff8a3d;--t:1.15s">Construcciones</span><span style="color:#ffd93d;--t:2.1s">Electromecánica</span><span style="color:#b58cff;--t:3.05s">Informática</span></div></div>
+<div><p class="sup">Escuela Industrial N° 4 “José Menéndez”</p><h1><small>Acto de</small>COLACIÓN</h1><p class="txt">Cuatro caminos, un mismo orgullo.<br>Te invitamos a celebrar a nuestros egresados 2026.</p></div>
+<div class="dat"><strong>Jueves 17 de diciembre</strong><p>17:00 hs<br>En nuestra Escuela<br>Río Gallegos</p></div>
+<p id="cd"></p>
+<div><button id="rsvp">Confirmar asistencia</button><p class="nota">Hasta 3 invitados por egresado/a.<br>Tocá la pantalla para lanzar fuegos</p><p class="nota" id="aviso" role="status"></p></div>
+</main>
+<script>
+const C=['#35e0f5','#ff8a3d','#ffd93d','#b58cff'];
+const bg=document.getElementById('bg'),fx=document.getElementById('fx'),b=bg.getContext('2d'),f=fx.getContext('2d');
+let w,h;function size(){w=innerWidth;h=innerHeight;for(const c of[bg,fx]){c.width=w;c.height=h}}size();addEventListener('resize',size);
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let smoke=[],sparks=[],caps=[],on=false,t0=0;
+const R=(a,z)=>a+Math.random()*(z-a);
+function boom(x,y){const c=C[Math.random()*4|0];for(let i=0;i<70;i++){const a=R(0,6.283),v=R(1,5.5);sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:i%6?c:'#fff'})}}
+function birretes(n){for(let i=0;i<n;i++)caps.push({x:R(w*.15,w*.85),y:h+30,vx:R(-2,2),vy:-Math.sqrt(h)*R(.45,.62),r:R(-1,1),s:R(.6,1.1),vr:R(-.07,.07),c:C[i%4]})}
+function puff(){const burst=Date.now()-t0<2600;for(let i=0;i<4;i++){if(!burst&&Math.random()>.12)continue;const left=i<2;smoke.push({x:left?R(-10,w*.12)+i*w*.1:w-R(-10,w*.12)-(i-2)*w*.1,y:h+20,vx:(left?1:-1)*R(.1,burst?1.8:.5),vy:-R(1,burst?5:2),r:R(18,34),l:1,c:C[i]})}}
+function loop(){
+ b.clearRect(0,0,w,h);f.clearRect(0,0,w,h);
+ if(on)puff();
+ smoke=smoke.filter(p=>p.l>0);for(const p of smoke){p.x+=p.vx+R(-.5,.5);p.y+=p.vy;p.vy*=.992;p.r+=.9;p.l-=.0065;
+  const g=b.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r),a=Math.round(p.l*52).toString(16).padStart(2,'0');g.addColorStop(0,p.c+a);g.addColorStop(1,p.c+'00');b.fillStyle=g;b.beginPath();b.arc(p.x,p.y,p.r,0,7);b.fill()}
+ sparks=sparks.filter(p=>p.l>0);f.lineWidth=2.2;for(const p of sparks){f.globalAlpha=Math.max(p.l,0);f.strokeStyle=p.c;f.beginPath();f.moveTo(p.x,p.y);f.lineTo(p.x-p.vx*3,p.y-p.vy*3);f.stroke();p.x+=p.vx;p.y+=p.vy;p.vx*=.975;p.vy=p.vy*.975+.05;p.l-=.014}
+ f.globalAlpha=1;caps=caps.filter(p=>p.y<h+60);for(const p of caps){p.x+=p.vx;p.y+=p.vy;p.vy+=.22;if(p.vy>3)p.vy=3;p.r+=p.vr;f.save();f.translate(p.x,p.y);f.rotate(p.r);f.scale(p.s,p.s);
+  f.fillStyle='#0d1b24';f.strokeStyle='#8fd8e6';f.lineWidth=1.2;f.beginPath();f.rect(-13,0,26,13);f.fill();f.stroke();f.beginPath();f.moveTo(0,-14);f.lineTo(30,-1);f.lineTo(0,12);f.lineTo(-30,-1);f.closePath();f.fill();f.stroke();
+  f.strokeStyle=p.c;f.lineWidth=2.5;f.beginPath();f.moveTo(0,-1);f.lineTo(22,3);f.lineTo(23,20);f.stroke();f.restore()}
+ requestAnimationFrame(loop)}
+loop();
+function abrir(){document.body.classList.add('go');if(on||still)return;on=true;t0=Date.now();setTimeout(()=>birretes(14),4300);
+ for(let i=0;i<6;i++)setTimeout(()=>boom(R(w*.15,w*.85),R(h*.1,h*.45)),4200+i*380);
+ setInterval(()=>{if(!document.hidden)boom(R(w*.1,w*.9),R(h*.08,h*.4))},2600)}
+document.getElementById('intro').addEventListener('click',e=>{e.stopPropagation();abrir()});
+addEventListener('click',e=>{if(on){boom(e.clientX,e.clientY);birretes(3)}});
+const d=Math.ceil((new Date('2026-12-17T17:00:00-03:00')-Date.now())/864e5);
+document.getElementById('cd').textContent=d>1?`Faltan ${d} días para celebrar`:'¡Llegó el gran momento!';
+</script><script>
+// ▼▼ PEGAR ACÁ el link del Formulario de Google de quienes organizan ▼▼
+const LINK_FORMULARIO = "";
+document.getElementById('rsvp').addEventListener('click',e=>{e.stopPropagation();
+ if(LINK_FORMULARIO) window.open(LINK_FORMULARIO,'_blank','noopener');
+ else document.getElementById('aviso').textContent='Vista previa: falta pegar el link del formulario.';});
+</script></body></html>
